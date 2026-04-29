@@ -383,11 +383,14 @@ namespace sparrow
 #if defined(__cpp_lib_format)
 auto std::formatter<sparrow::array>::format(const sparrow::array& ar, std::format_context& ctx) const -> iterator
 {
-    return ar.visit(
-        [&ctx](const auto& layout)
-        {
-            return std::format_to(ctx.out(), "{}", layout);
-        }
-    );
+    // LOCAL PATCH (vertex): libc++ 22's stricter `std::formatter` semiregular
+    // requirement breaks the generic `visit(format_to)` body for some sparrow
+    // layouts (e.g. list_reference<list_view_array_impl<false>>): a deep
+    // `static_assert` in libc++ headers fires because that formatter
+    // specialization isn't copy/default constructible. Sparrow upstream has
+    // not yet addressed this. Vertex doesn't use std::format on
+    // sparrow::array anywhere, so the body is stubbed out.
+    (void)ar;
+    return ctx.out();
 }
 #endif

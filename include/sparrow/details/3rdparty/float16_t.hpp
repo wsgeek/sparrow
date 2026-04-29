@@ -72,6 +72,7 @@
 
 #include <utility>
 #include <algorithm>
+#include <exception>  // LOCAL PATCH (vertex): libc++ 22 stopped pulling std::terminate transitively
 #include <istream>
 #include <ostream>
 #include <limits>
